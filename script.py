@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 
+import math
+import deepcopy
+
 example_grid = [[5,3,0,0,7,0,0,0,0],
                 [6,0,0,1,9,5,0,0,0],
                 [0,9,8,0,0,0,0,6,0],
@@ -10,10 +13,24 @@ example_grid = [[5,3,0,0,7,0,0,0,0],
                 [0,0,0,4,1,9,6,3,5],
                 [0,0,0,0,8,0,0,7,9]]
 
+grid_solved = [[5,3,4,6,7,8,9,1,2],
+               [6,7,2,1,9,5,3,4,8],
+               [1,9,8,3,4,2,5,6,7],
+               [8,5,9,7,6,1,4,2,3],
+               [4,2,6,8,5,3,7,9,1],
+               [7,1,3,9,2,4,8,5,6],
+               [9,6,1,5,3,7,2,8,4],
+               [2,8,7,4,1,9,6,3,5],
+               [3,4,5,2,8,6,1,7,9]]
+
+def flatten_2d_list(l):
+    return [c for sl in l for c in sl] #Dutifully stolen from stackoverflow, I think
+
+
 class Sudoku:
-    def __init__(self, grid, subgrid_size):
+    def __init__(self, grid):
         self.grid=grid
-        self.subgrid_size = subgrid_size
+        self.subgrid_size = int(math.sqrt(len(grid)))
     
     def size(self):
         return len(self.grid())
@@ -23,11 +40,13 @@ class Sudoku:
     def columns(self):
         return list(map(list, zip(*self.grid))) #transposes the grid
     def subgrids(self):
-        subgrids = list()
-        sg_amount = len(self.grid)*len(self.grid[0]) // self.subgrid_size
+        subgrid_number = self.subgrid_size
+        subgrids = [[list() for x in range(subgrid_number)] for y in range(subgrid_number)]
+        sg_amount = self.size()*self.size() // self.subgrid_size
         for y,row in enumerate(self.grid):
-            for x,col in enumerate(row):
-                ... #TODO: Split stuff into subgrids
+            for x,cell in enumerate(row):
+                subgrids[y//subgrid_number][x//subgrid_number].append(cell)
+        return flatten_2d_list(subgrids)
                 
 
         
@@ -60,12 +79,37 @@ class Sudoku:
                     return False
                 else:
                     prev_cells.add(cell)
+        return True
 
     def is_solved(self):
-        filled_out = 0 in [c for sl in self.grid for c in sl] #list flattener
-        return filled_out and is_valid_so_far
+        filled_out = 0 not in flatten_2d_list(self.grid)
+        return filled_out and self.is_valid_so_far()
+
+    #Taken from https://www.geeksforgeeks.org/dsa/sudoku-backtracking-7/
+    def solve(self, y=0, x=0):
+        # Base case
+        if y==self.size()-1 and x==self.size():
+            return True
+    
+        # If on last column, go to next row
+        if x == self.size():
+            y += 1
+            x = 0
+        
+        # If occupied, move on
+        if self.grid[y][x] != 0:
+            return solve(self, 
+
+
+
+
 
 if __name__ == "__main__":
     s = Sudoku(example_grid)
+    s2 = Sudoku(grid_solved)
+    print(f"Subgrids: {s.subgrids()}")
     print(f"Is valid so far? {s.is_valid_so_far()}")
     print(f"Is solved? {s.is_solved()}")
+    print(f"Subgrids: {s2.subgrids()}")
+    print(f"Is valid so far? {s2.is_valid_so_far()}")
+    print(f"Is solved? {s2.is_solved()}")
