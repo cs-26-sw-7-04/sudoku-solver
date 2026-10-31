@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 import math
-import deepcopy
+
 
 example_grid = [[5,3,0,0,7,0,0,0,0],
                 [6,0,0,1,9,5,0,0,0],
@@ -33,7 +33,7 @@ class Sudoku:
         self.subgrid_size = int(math.sqrt(len(grid)))
     
     def size(self):
-        return len(self.grid())
+        return len(self.grid)
 
     def rows(self):
         return self.grid
@@ -98,9 +98,30 @@ class Sudoku:
         
         # If occupied, move on
         if self.grid[y][x] != 0:
-            return solve(self, 
+            return self.solve( y, x+1)
+        for num in range(1,self.size()+1):
+            if self.is_safe(y,x,num):
+                self.grid[y][x] = num
+                if self.solve(y,x+1):
+                    return True
+                self.grid[y][x] = 0
+        return False
 
-
+    def is_safe(self,y,x,num):
+        for i in range(self.size()):
+            if self.grid[y][i] == num:
+                return False
+        for i in range(self.size()):
+            if self.grid[i][x] == num:
+                return False
+        size = int(math.sqrt(self.size()))
+        startRow = y - (y % size)
+        startCol = x - (x % size)
+        for i in range(size):
+            for j in range(size):
+                if self.grid[i+ startRow][j+ startCol] == num:
+                    return False
+        return True
 
 
 
@@ -113,3 +134,8 @@ if __name__ == "__main__":
     print(f"Subgrids: {s2.subgrids()}")
     print(f"Is valid so far? {s2.is_valid_so_far()}")
     print(f"Is solved? {s2.is_solved()}")
+    s.solve()
+    print(f"Subgrids: {s.subgrids()}")
+    print(f"Is valid so far? {s.is_valid_so_far()}")
+    print(f"Is solved? {s.is_solved()}")
+    
