@@ -1,6 +1,4 @@
 FROM python:3
-WORKDIR /usr/src/app
-COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-CMD ["python3", "script.py"]
+WORKDIR /app
+COPY script.py run.py ./
+ENTRYPOINT ["python", "-u", "/app/run.py"]
