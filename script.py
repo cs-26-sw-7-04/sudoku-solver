@@ -2,15 +2,7 @@
 
 import math
 
-example_grid = [[5,3,0,0,7,0,0,0,0],
-                [6,0,0,1,9,5,0,0,0],
-                [0,9,8,0,0,0,0,6,0],
-                [8,0,0,0,6,0,0,0,3],
-                [4,0,0,8,0,3,0,0,1],
-                [7,0,0,0,2,0,0,0,6],
-                [0,6,0,0,0,0,2,8,0],
-                [0,0,0,4,1,9,6,3,5],
-                [0,0,0,0,8,0,0,7,9]]
+example_grid =[[0, 4, 1, 0, 7, 0, 0, 0, 0], [0, 0, 0, 6, 0, 0, 9, 5, 1], [0, 0, 8, 1, 0, 0, 0, 0, 0], [0, 0, 0, 5, 0, 0, 0, 0, 0], [0, 0, 0, 8, 0, 9, 0, 0, 0], [0, 0, 0, 0, 2, 0, 0, 0, 6], [0, 0, 0, 0, 0, 7, 0, 2, 0], [0, 5, 0, 0, 8, 0, 1, 0, 9], [0, 0, 0, 2, 5, 0, 0, 0, 4]]
 
 grid_solved = [[5,3,4,6,7,8,9,1,2],
                [6,7,2,1,9,5,3,4,8],
@@ -126,13 +118,13 @@ class Sudoku:
 
 if __name__ == "__main__":
     s = Sudoku(example_grid)
-    s2 = Sudoku(grid_solved)
+    # s2 = Sudoku(grid_solved)
     print(f"Subgrids: {s.subgrids()}")
     print(f"Is valid so far? {s.is_valid_so_far()}")
     print(f"Is solved? {s.is_solved()}")
-    print(f"Subgrids: {s2.subgrids()}")
-    print(f"Is valid so far? {s2.is_valid_so_far()}")
-    print(f"Is solved? {s2.is_solved()}")
+    # print(f"Subgrids: {s2.subgrids()}")
+    # print(f"Is valid so far? {s2.is_valid_so_far()}")
+    # print(f"Is solved? {s2.is_solved()}")
     s.solve()
     print(f"Subgrids: {s.subgrids()}")
     print(f"Is valid so far? {s.is_valid_so_far()}")

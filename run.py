@@ -15,6 +15,7 @@ sudoku.solve()
 result = {
     "task_id": job["task_id"],
     "solution": sudoku.grid,
+    "valid": sudoku.is_valid_so_far(),
     "solved": sudoku.is_solved()
 }
 

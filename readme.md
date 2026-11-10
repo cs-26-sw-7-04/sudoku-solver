@@ -8,10 +8,7 @@ This step is one time only unless you use `docker logout harbor.mantarias.com`
 
 ## command
 ```
-docker run --rm `
-  -e JOB_URL="https://json.link/LBbMDfxkqO.json" `
-  -e RESULT_ENDPOINT="https://webhook.site/42540737-3420-42a0-9606-e735c1f1bdea" `
-  harbor.mantarias.com/sudoku:1.0
+docker run --rm -e JOB_URL="https://json.link/hAVcEb9kS4.json" -e RESULT_ENDPOINT="https://webhook.site/1fde4ff9-794e-4497-bc2b-c00c69981714" harbor.mantarias.com/library/sudoku:1.0
 ```
 
 ## links
