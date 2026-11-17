@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 
 from generator import *
 
-sizes = [1,2,3,4]
+sizes = [4,9,16,25]
 budgets = [25, 50, 100, 150, 200]
 cpu_millis_values = [500, 1000, 1500, 2000]
 memory_values = [128, 256, 512, 1024]
@@ -26,7 +26,7 @@ while True:
     sudoku = Sudoku_gen(size)
 
     payload = {
-        "image": "", # what should be the habour link for the image.
+        "image": "", # Image uri
         "deadline": deadline.isoformat(),
         "max_budget": max_budget,
         "resources": {
