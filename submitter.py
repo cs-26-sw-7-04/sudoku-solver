@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 
 from generator import *
 
-sizes = [4,9,16,25,36,49,64,81,100]
+sizes = [1,2,3,4]
 budgets = [25, 50, 100, 150, 200]
 cpu_millis_values = [500, 1000, 1500, 2000]
 memory_values = [128, 256, 512, 1024]
@@ -26,7 +26,7 @@ while True:
     sudoku = Sudoku_gen(size)
 
     payload = {
-        "image": "harbor.mantarias.com/library/sudoku@sha256:b6e688e1996d1538489a5bc9a3de6d57bbfa9ae224ca7f3b3c49dd36521925fe", # what should be the habour link for the image.
+        "image": "", # what should be the habour link for the image.
         "deadline": deadline.isoformat(),
         "max_budget": max_budget,
         "resources": {
@@ -36,11 +36,13 @@ while True:
             "flops": flops,
         },
         "verification": "none",
+        "input": {
+            # sudoku stuff
+            "size": size,
+            "grid": sudoku.grid,
+            "valid": sudoku.is_valid_so_far()
 
-        # sudoku stuff
-        "size": size,
-        "task": sudoku.grid,
-        "valid": sudoku.is_valid_so_far()
+        },
     }
 
     request = Request(

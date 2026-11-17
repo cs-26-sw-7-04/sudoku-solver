@@ -4,8 +4,11 @@ from urllib.request import Request, urlopen
 
 from script import Sudoku
 
-# Fetch the job.
-with urlopen(os.environ["JOB_URL"], timeout=30) as response:
+api_key = os.environ.get("AUCTION_API_KEY")
+headers = {"X-API-Key": api_key} if api_key else {}
+
+# Fetch the private task input from the auction house.
+with urlopen(Request(os.environ["JOB_URL"], headers=headers), timeout=30) as response:
     job = json.load(response)
 
 # Compute the solution.
@@ -14,15 +17,17 @@ sudoku.solve()
 # Submit the result.
 result = {
     "task_id": job["task_id"],
-    "solution": sudoku.grid,
-    "valid": sudoku.is_valid_so_far(),
-    "solved": sudoku.is_solved()
+    "result": {
+        "solution": sudoku.grid,
+        "valid": sudoku.is_valid_so_far(),
+        "solved": sudoku.is_solved(),
+    },
 }
 
 request = Request(
     os.environ["RESULT_ENDPOINT"],
     data=json.dumps(result).encode("utf-8"),
-    headers={"Content-Type": "application/json"},
+    headers={"Content-Type": "application/json", **headers},
     method="POST",
 )
 
