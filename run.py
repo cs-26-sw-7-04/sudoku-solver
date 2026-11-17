@@ -24,6 +24,7 @@ log("fetching task input")
 with urlopen(Request(job_url, headers=headers), timeout=30) as response:
     job = json.load(response)
 log(f"received task {job['task_id']}")
+log(f"task input: {json.dumps(job, separators=(',', ':'))}")
 
 # Compute the solution.
 sudoku = Sudoku(job["grid"])

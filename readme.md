@@ -15,3 +15,16 @@ docker run --rm -e JOB_URL="https://json.link/hAVcEb9kS4.json" -e RESULT_ENDPOIN
 https://webhook.site/
 
 https://json.link/
+
+## Make new image
+
+```
+docker login harbor.mantarias.com
+
+docker build --platform linux/amd64 -t sudoku:1.3 .
+
+docker tag sudoku:1.3 \
+  harbor.mantarias.com/library/sudoku:1.3
+
+docker push harbor.mantarias.com/library/sudoku:1.3
+```
