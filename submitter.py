@@ -26,7 +26,7 @@ while True:
     sudoku = Sudoku_gen(size)
 
     payload = {
-        "image": "harbor.mantarias.com/library/sudoku@sha256:6abe1d25107ff8bfc58f388f222e0b778c5f822660cac8546d197fd8399e0c26", # Image uri
+        "image": "", # Image uri
         "deadline": deadline.isoformat(),
         "max_budget": max_budget,
         "resources": {
