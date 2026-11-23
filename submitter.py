@@ -10,7 +10,7 @@ sizes = [4,9,16,25,36,49,64,81]
 budgets = [25, 50, 100, 150, 200]
 cpu_millis_values = [500, 1000, 1500, 2000]
 memory_values = [128, 256, 512, 1024]
-flops_values = [100, 500, 1000, 2500, 50000]
+flops_values = [2 * 10**12, 10**13, 5 * 10**13, 14 * 10**13]
 deadline_minutes = [2, 5, 10, 15] # Change me
 
 
