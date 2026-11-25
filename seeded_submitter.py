@@ -33,11 +33,11 @@ MEMORY_MB = [128, 256, 512, 1024]
 # budget_factor: budget as a multiple of the energy cost at the import price. Below 1 the task is not worth running.
 # The house needs about a bidding window plus a tick before a task can start, so slack under ~120 s is tight.
 PRESETS = {
-    "light": dict(tasks=40, gap_s=(10, 30), runtime_s=(5, 60), slack_s=(300, 900), budget_factor=(0.8, 3.0)),
-    "heavy": dict(tasks=200, gap_s=(0.5, 5), runtime_s=(5, 120), slack_s=(300, 900), budget_factor=(0.8, 3.0)),
-    "tight": dict(tasks=100, gap_s=(2, 10), runtime_s=(5, 120), slack_s=(90, 240), budget_factor=(0.8, 3.0)),
-    "cheap": dict(tasks=100, gap_s=(2, 10), runtime_s=(5, 120), slack_s=(300, 900), budget_factor=(0.3, 1.5)),
-    "middle": dict(tasks=100, gap_s=(2, 10), runtime_s=(5, 120), slack_s=(300, 900), budget_factor=(0.8, 3.0)),
+    "light": dict(tasks=40, gap_s=(10, 30), runtime_s=(5, 60), slack_s=(300, 900), budget_factor=(2.0, 3.0)),
+    "heavy": dict(tasks=200, gap_s=(0.5, 5), runtime_s=(5, 120), slack_s=(300, 900), budget_factor=(2.0, 3.0)),
+    "tight": dict(tasks=100, gap_s=(2, 10), runtime_s=(5, 120), slack_s=(90, 240), budget_factor=(2.0, 3.0)),
+    "cheap": dict(tasks=100, gap_s=(2, 10), runtime_s=(5, 120), slack_s=(300, 900), budget_factor=(2.0, 1.5)),
+    "middle": dict(tasks=100, gap_s=(2, 10), runtime_s=(5, 120), slack_s=(300, 900), budget_factor=(2.0, 3.0)),
     "expensive": dict(tasks=100, gap_s=(2, 10), runtime_s=(5, 120), slack_s=(300, 900), budget_factor=(2.0, 5.0)),
 }
 
