@@ -23,7 +23,7 @@ from generator import Sudoku_gen
 REF_FLOPS_PER_S = 472e9 * 0.5
 REF_MARGINAL_KW = (10 - 2) / 1000
 IMPORT_PRICE = 0.30  # currency per kWh
-PRICE_UNIT = 1e-6  # currency per auction price unit
+PRICE_UNIT = 1e-6  # currency per auction price unit, by default. Matches the bidders' default --price-unit (1/300 000 kWh)
 
 SIZES = [4, 9, 16, 25]
 CPU_MILLIS = [500, 1000, 1500, 2000]
@@ -42,11 +42,13 @@ PRESETS = {
 }
 
 
-def make_task(rng: random.Random, p: dict) -> dict:
-    """Generate a task request with a random runtime, budget, and Sudoku puzzle."""
+def make_task(rng: random.Random, p: dict, price_unit: float = PRICE_UNIT) -> dict:
+    """Generate a task request with a random runtime, budget, and Sudoku puzzle.
+
+    `price_unit` (currency per auction unit) only scales the budget, so a seed gives the same tasks at any unit."""
 
     runtime_s = rng.uniform(*p["runtime_s"])
-    cost_units = runtime_s * REF_MARGINAL_KW / 3600 * IMPORT_PRICE / PRICE_UNIT
+    cost_units = runtime_s * REF_MARGINAL_KW / 3600 * IMPORT_PRICE / price_unit
     size = rng.choice(SIZES)
     random.seed(rng.random())  # the sudoku generator uses the global random
     sudoku = Sudoku_gen(size)
@@ -76,11 +78,13 @@ def generate(args) -> None:
     at_s, tasks = 0.0, []
 
     for _ in range(p["tasks"]):
-        tasks.append({"at_s": round(at_s, 1), **make_task(rng, p)})
+        tasks.append({"at_s": round(at_s, 1), **make_task(rng, p, args.price_unit)})
         at_s += rng.uniform(*p["gap_s"])
 
     with open(args.out, "w") as f:
-        json.dump({"seed": args.seed, "preset": args.preset, "params": p, "tasks": tasks}, f)
+        # The pricing goes with the trace, so the bidders can be told the same unit (see experiments/run_experiment.py)
+        pricing = {"currency_per_unit": args.price_unit, "import_price_per_kwh": IMPORT_PRICE}
+        json.dump({"seed": args.seed, "preset": args.preset, "params": p, "pricing": pricing, "tasks": tasks}, f)
     
     print(f"wrote {len(tasks)} tasks over {at_s:.0f}s to {args.out}")
 
@@ -105,8 +109,8 @@ def submit(args) -> None:
     submitted = []
 
     for index, item in enumerate(trace["tasks"]):
-        #if not args.burst:
-            #time.sleep(max(0.0, item["at_s"] / args.speed - (time.monotonic() - started)))
+        if not args.burst:
+            time.sleep(max(0.0, item["at_s"] / args.speed - (time.monotonic() - started)))
         deadline = datetime.now(timezone.utc) + timedelta(seconds=item["deadline_in_s"])
         
         try:
@@ -131,6 +135,9 @@ def main() -> None:
     g.add_argument("--seed", type=int, required=True)
     g.add_argument("--preset", choices=PRESETS, default="light")
     g.add_argument("--tasks", type=int, help="Override the preset's number of tasks")
+    g.add_argument("--price-unit", type=float, default=PRICE_UNIT,
+                   help="Currency per auction price unit; budgets are integers in this unit. Bidders must use "
+                        "--price-unit = this / %s kWh" % IMPORT_PRICE)
     g.add_argument("--out", required=True)
     g.set_defaults(run=generate)
     
