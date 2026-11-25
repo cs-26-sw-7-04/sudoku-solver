@@ -105,8 +105,8 @@ def submit(args) -> None:
     submitted = []
 
     for index, item in enumerate(trace["tasks"]):
-        if not args.burst:
-            time.sleep(max(0.0, item["at_s"] / args.speed - (time.monotonic() - started)))
+        #if not args.burst:
+            #time.sleep(max(0.0, item["at_s"] / args.speed - (time.monotonic() - started)))
         deadline = datetime.now(timezone.utc) + timedelta(seconds=item["deadline_in_s"])
         
         try:
