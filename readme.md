@@ -28,3 +28,6 @@ docker tag sudoku:1.3 \
 
 docker push harbor.mantarias.com/library/sudoku:1.3
 ```
+
+
+Run stress test : ``` uv run locust -f stress_test.py --headless -u 5 -r 1 -t 1s ```
